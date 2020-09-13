@@ -6,6 +6,8 @@ All processors have a single input (except aggregation processors).  In the case
 
 ### Error Handling
 
+![Flow Error View](images/flow_error.jpg)
+
 Erorrs appear on the UI as a red border around the offending processor.  Opening the processor up will display a banner with the error message reported from the Processor service.
 
 ###  
