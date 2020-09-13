@@ -7,6 +7,9 @@ Ingest Processors are the entry point for OpenDMP Dataflows.  Various sources ar
 Collect Processors serve to catalog processed data in a collection and export data to external datastores.  External datastores could be a folder on the file system, an S3 bucket, a database, etc.
 
 ### Script Processors
+
+![Script Processor View](images/python_script_proc.jpg)
+
 Script Processors are for using short inline scripts to transform data as it traverses the Dataflow.  As of this writing, Python and Clojure are supported.  Script Processors assume a single input as a ByteArray and should output a ByteArray.
 
 ### External Processors
