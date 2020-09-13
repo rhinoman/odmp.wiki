@@ -11,7 +11,7 @@ Script Processors are for using short inline scripts to transform data as it tra
 
 ### External Processors
 
-![External Processor View]([[images/external_processor.jpg]])
+![External Processor View](images/external_processor.jpg)
 
 External Processors pass data off to an external script or program for transformation.  The specified command must accept data from standard input (stdin) and output its result to standard output (stdout).
 
