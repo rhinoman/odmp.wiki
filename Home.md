@@ -1,4 +1,4 @@
-Welcome to the OpenDMP wiki!
+## Welcome to the OpenDMP wiki!
 
 Attempts at documentation will be found here :)
 
