@@ -1,4 +1,16 @@
-Following are descriptions of the OpenDMP processor types
+Processors are the basic building blocks of OpenDMP Dataflows.
+
+### Common Properties
+
+All processors have a single input (except aggregation processors).  In the case of an Ingest Processor, this is an external data source.  Other processors expect to receive as their input the output of a processor in a previous phase of the dataflow.  
+
+### Error Handling
+
+Erorrs appear on the UI as a red border around the offending processor.  Opening the processor up will display a banner with the error message reported from the Processor service.
+
+###  
+
+Following are descriptions of the OpenDMP processor types:
 
 ### Ingest
 Ingest Processors are the entry point for OpenDMP Dataflows.  Various sources are supported including watch folders, S3 buckets, and more.
