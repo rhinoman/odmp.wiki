@@ -36,4 +36,4 @@ External Processors pass data off to an external script or program for transform
 Aggregation processors take multiple inputs and combine them into a single output.  This processor type is currently under development.
 
 ### Plugin Processors (future planned)
-Plugin processors are additional external services that are wrapped in a OpenDMP-aware service and are thus better integrated into OpenDMP than the External Processor
+Plugin processors are additional external services that are wrapped in an OpenDMP-aware service and are thus better integrated into OpenDMP than the External Processor
