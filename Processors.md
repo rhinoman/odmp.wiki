@@ -10,6 +10,9 @@ Collect Processors serve to catalog processed data in a collection and export da
 Script Processors are for using short inline scripts to transform data as it traverses the Dataflow.  As of this writing, Python and Clojure are supported.  Script Processors assume a single input as a ByteArray and should output a ByteArray.
 
 ### External Processors
+
+![External Processor View]([[images/external_processor.jpg]])
+
 External Processors pass data off to an external script or program for transformation.  The specified command must accept data from standard input (stdin) and output its result to standard output (stdout).
 
 ### Aggregation Processors
