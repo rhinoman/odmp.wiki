@@ -1,4 +1,16 @@
-Following are descriptions of the OpenDMP processor types
+Processors are the basic building blocks of OpenDMP Dataflows.
+
+### Common Properties
+
+All processors have a single input (except aggregation processors).  In the case of an Ingest Processor, this is an external data source.  Other processors expect to receive as their input the output of a processor in a previous phase of the dataflow.  
+
+### Error Handling
+
+Erorrs appear on the UI as a red border around the offending processor.  Opening the processor up will display a banner with the error message reported from the Processor service.
+
+###  
+
+Following are descriptions of the OpenDMP processor types:
 
 ### Ingest
 Ingest Processors are the entry point for OpenDMP Dataflows.  Various sources are supported including watch folders, S3 buckets, and more.
@@ -7,9 +19,15 @@ Ingest Processors are the entry point for OpenDMP Dataflows.  Various sources ar
 Collect Processors serve to catalog processed data in a collection and export data to external datastores.  External datastores could be a folder on the file system, an S3 bucket, a database, etc.
 
 ### Script Processors
+
+![Script Processor View](images/python_script_proc.jpg)
+
 Script Processors are for using short inline scripts to transform data as it traverses the Dataflow.  As of this writing, Python and Clojure are supported.  Script Processors assume a single input as a ByteArray and should output a ByteArray.
 
 ### External Processors
+
+![External Processor View](images/external_processor.jpg)
+
 External Processors pass data off to an external script or program for transformation.  The specified command must accept data from standard input (stdin) and output its result to standard output (stdout).
 
 ### Aggregation Processors
