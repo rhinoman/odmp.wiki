@@ -18,6 +18,9 @@ Following are descriptions of the OpenDMP processor types:
 Ingest Processors are the entry point for OpenDMP Dataflows.  Various sources are supported including watch folders, S3 buckets, and more.
 
 ### Collect
+
+![Collect Processor View](images/collect_processor.jpg)
+
 Collect Processors serve to catalog processed data in a collection and export data to external datastores.  External datastores could be a folder on the file system, an S3 bucket, a database, etc.
 
 ### Script Processors
