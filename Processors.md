@@ -15,6 +15,9 @@ Erorrs appear on the UI as a red border around the offending processor.  Opening
 Following are descriptions of the OpenDMP processor types:
 
 ### Ingest
+
+![Ingest Processor View](images/ingest_processor.jpg)
+
 Ingest Processors are the entry point for OpenDMP Dataflows.  Various sources are supported including watch folders, S3 buckets, and more.
 
 ### Collect
