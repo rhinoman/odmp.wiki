@@ -42,7 +42,7 @@ External Processors pass data off to an external script or program for transform
 
 ![Plugin Processor View](images/plugin_processor.jpg)
 
-Plugin processors are additional external services that are wrapped in an OpenDMP-aware service and are thus better integrated into OpenDMP than the External Processor
+Plugin processors are additional external services that are wrapped in an OpenDMP-aware service and are thus better integrated into OpenDMP and more scalable (as they are completely separate processes) than the External Processor.  Plugins should be preferred over External Processors whenever possible.
 
 ### Future plans
 
