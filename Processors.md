@@ -38,8 +38,13 @@ Script Processors are for using short inline scripts to transform data as it tra
 
 External Processors pass data off to an external script or program for transformation.  The specified command must accept data from standard input (stdin) and output its result to standard output (stdout).
 
-### Aggregation Processors
-Aggregation processors take multiple inputs and combine them into a single output.  This processor type is currently under development.
+### Plugin Processors
 
-### Plugin Processors (future planned)
+![Plugin Processor View](images/plugin_processor.jpg)
+
 Plugin processors are additional external services that are wrapped in an OpenDMP-aware service and are thus better integrated into OpenDMP than the External Processor
+
+### Future plans
+
+- Aggregation Processors (take multiple inputs and produce one output)
+
