@@ -7,6 +7,9 @@ Plugins are expected to work over HTTP.  They receive data from OpenDMP and retu
 ### Endpoints
 
 A plugin must expose 2 RESTful endpoints `GET /config` and `POST /process`
+
+#### Config
+
 The config endpoint returns a configuration description that it is utilized by OpenDMP to create a user input form in the UI.
 An example configuration would have the format:
 
@@ -35,5 +38,8 @@ An example configuration would have the format:
   }
 }
 ```
-The `/process` endpoint expects binary data as its request body.  The URL will also include a query string with a single argument, properties - `/process?properties=xyz`.  
+
+#### Process
+
+The `/process` endpoint expects binary data as its request body.  The URL will also include a query string with a single argument, properties - `/process?properties=xyz`.  The properties value is a Base64 URL-safe encoded string (see [RFC4648](https://tools.ietf.org/html/rfc4648#section-5)) that contains field information in key/value format.
 
