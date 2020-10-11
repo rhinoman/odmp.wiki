@@ -43,3 +43,12 @@ An example configuration would have the format:
 
 The `/process` endpoint expects binary data as its request body.  The URL will also include a query string with a single argument, properties - `/process?properties=xyz`.  The properties value is a Base64 URL-safe encoded string (see [RFC4648](https://tools.ietf.org/html/rfc4648#section-5)) that contains field information in key/value format.
 
+### Service Registry
+
+OpenDMP uses [Consul](https://www.hashicorp.com/products/consul) as its service registry.  To be seen by OpenDMP, a plugin must register itself with the Consul cluster running as part of the OpenDMP installation.  
+
+Additionally, the Dataflow service will need to know what plugins to allow users to configure.  The ODMP_PLUGINS_ENABLED environment variable should contain a comma separated list of plugin service names.
+
+## Using opendmp-sdk-plugin
+
+The intent of the Kotlin SDK is to abstract away much of the above described complexity :)  Note to potential contributors: (SDKs in additional programming languages are welcome).  
