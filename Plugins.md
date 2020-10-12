@@ -51,7 +51,7 @@ Additionally, the Dataflow service will need to know what plugins to allow users
 
 ## Using opendmp-sdk-plugin
 
-The intent of the Kotlin/Spring SDK is to abstract away much of the above described complexity :)  Note to potential contributors: (SDKs in additional programming languages are welcome).  
+The intent of the Kotlin/Spring/Camel SDK is to abstract away much of the above described complexity :)  Note to potential contributors: (SDKs in additional programming languages are welcome).  
 
 Using the super simple [FFMPEG Plugin](https://github.com/rhinoman/odmp/tree/master/plugins/opendmp-ffmpeg) as an example, you should first include the opendmp.sdk depencency in your pom.xml:
 
@@ -89,3 +89,34 @@ class FFMPEGConfiguration(@Autowired private val camelContext: CamelContext) : P
             fields = fields)
 }
 ```
+
+A plugin must also declare a component that extends OdmpProcessor.  
+
+```
+@Component
+class FFMPEGProcessor : OdmpProcessor {
+
+    val log = LoggerFactory.getLogger(javaClass)
+
+    override fun process(exchange: Exchange) {
+        val headers = exchange.getIn().headers
+        val command = headers["command"].toString()
+        val timeout = headers["timeout"].toString().toLong()
+
+        log.info("Executing command $command")
+
+        val result =
+                CommandUtil.runCommand(
+                        command = "ffmpeg -i - $command pipe:",
+                        data = exchange.getIn().getBody(ByteArray::class.java),
+                        timeoutSeconds = timeout)
+
+        exchange.getIn().body = result
+    }
+
+
+}
+```
+
+As you can see, the plugin takes the input as a camel exchange and extracts properties from the header.  It then uses the CommandUtil Object from the opendmp-common library to execute a command (in this case, ffmpeg) and returns the result in the camel exchange.
+
