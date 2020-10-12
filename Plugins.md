@@ -51,4 +51,41 @@ Additionally, the Dataflow service will need to know what plugins to allow users
 
 ## Using opendmp-sdk-plugin
 
-The intent of the Kotlin SDK is to abstract away much of the above described complexity :)  Note to potential contributors: (SDKs in additional programming languages are welcome).  
+The intent of the Kotlin/Spring SDK is to abstract away much of the above described complexity :)  Note to potential contributors: (SDKs in additional programming languages are welcome).  
+
+Using the super simple [FFMPEG Plugin](https://github.com/rhinoman/odmp/tree/master/plugins/opendmp-ffmpeg) as an example, you should first include the opendmp.sdk depencency in your pom.xml:
+
+```
+<dependency>
+    <groupId>io.opendmp.sdk</groupId>
+    <artifactId>plugin</artifactId>
+    <version>${opendmp.version}</version>
+</dependency>
+```
+
+Your plugin will need to provide a Spring Configuration component that extends PluginConfigurationProvider.  This component is responsible for returning a PluginConfiguration object describing the config options of your plugin.  For example:
+
+```
+@Configuration
+class FFMPEGConfiguration(@Autowired private val camelContext: CamelContext) : PluginConfigurationProvider {
+
+    private val fields = mapOf(
+            "command" to FieldDescription(
+                    type = FieldType.STRING,
+                    required = true,
+                    helperText = "The command line to pass to FFMPEG"),
+            "timeout" to FieldDescription(
+                    type = FieldType.NUMBER,
+                    required = false,
+                    helperText = "The amount of time (in seconds) to wait for FFMPEG to complete"))
+
+    @Value("\${odmp.plugin.name}")
+    lateinit var pluginName: String
+
+    override fun pluginConfiguration() = PluginConfiguration(
+            serviceName = pluginName,
+            displayName = "FFMPEG Processor",
+            type = ProcessorType.EXTERNAL,
+            fields = fields)
+}
+```
