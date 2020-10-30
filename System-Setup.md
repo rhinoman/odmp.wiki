@@ -1,4 +1,4 @@
-Potentially, every OpenDMP installation could be unique.  The architecture is designed to be modular, scalable, and plug-able. so only those pieces required for your particular use case are required to be running.  
+Potentially, every OpenDMP installation could be unique.  The architecture is designed to be modular, scalable, and plug-able, so only those pieces needed for your particular use case are required to be running.  
 
 See the example docker-compose.yml in the examples/single-node for a basic stack configuration.
 
